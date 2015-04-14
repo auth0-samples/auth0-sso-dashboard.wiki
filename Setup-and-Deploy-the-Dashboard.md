@@ -1,5 +1,3 @@
-# Setup and Deploy the Dashboard
-
 ## Prerequisites 
 In order to deploy the dashboard you will need the following a local machine setup with git and node.js 0.12 or greater along with the following.
 
