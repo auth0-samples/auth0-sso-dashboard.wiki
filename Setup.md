@@ -1,4 +1,4 @@
-## Prerequisites 
+## Prerequisites
 In order to deploy the dashboard you will need the following a local machine setup with git and node.js 0.12 or greater along with the following.
 
 * An Auth0 Account
@@ -29,7 +29,7 @@ NAME_OF_CONFIG=Configuration Value
 > NOTE: You should not include quotes around configuration values or line breaks. The entire line is the value and will be used in it's entirety.
 
 ### UI Configuration
-The first block of configuration is for the user interface. There are two values here. 
+The first block of configuration is for the user interface. There are two values here.
 
 | Name | Type | Description |
 | -----|-------|-------------|
@@ -47,12 +47,25 @@ Next, you will setup your Auth0 configuration. Before you actually set the confi
 | SITE_ADMIN_GROUP | String | This is the name of the security group from your organization that users who will be administrators of the SSO Dashboard are a part of. You could use an existing security group like `IT Managers` or create a new one like `SSO Dashboard Admins`. This group comes from your identity provider. |
 
 ### Amazon Web Services Configuration
-Next, you will need to create several resources in AWS and provide set their configuration values for our app. 
+Next, you will need to create several resources in AWS and provide set their configuration values for our app. See [[this article|AWS Setup]] for detailed instructions on [[setting up AWS resources|AWS Setup]].
 
-...
+| Name | Type | Description |
+|------|------|-------------|
+|AWS_ACCESS_KEY_ID | String | The AWS Access Key Id for performing management functions on S3 and Cloudfront. |
+AWS_SECRET_ACCESS_KEY | String | The secret access key for the management account. |
+AWS_S3_BUCKET | String | The name of the S3 bucket where you will host your app. |
+AWS_REGION | String | The region where your S3 bucket will be located. |
+AWS_IAM_PRINCIPAL | String | The IAM principle for the SSO identity. |
+AWS_IAM_USER | String | The IAM user that will be granted user privileges. |
+AWS_IAM_ADMIN | String | The IAM user that will be granted admin privileges. |
+AWS_CLOUDFRONT_DISTRIBUTION_ID | String | The Cloudfront distribution Id. |
 
 ### WebTask Configuration
-...
+There is only a single configuration used for Webtask. For details on setup and configuration of your webtasks see [[this article|Webtasks]].
+
+| Name | Type | Description |
+|------|------|-------------|
+| WEBTASK_CONTAINER | String | The webtask container name for your webtask.io account. |
 
 ### Environment Configuration
 The final configuration is to set the NODE_ENV value. This should generally be set to production unless you are debugging the scripts within the app.
