@@ -17,7 +17,6 @@ In order for our deployment scripts to setup and manage our S3 resources we will
 1. Click "Create New Users"
 1. Enter a username such as `sso_dashboard_service`
 1. Click to see the user's credentials and record them in your `.env` file as the following keys.
-
 | Name | Type | Description |
 |------|------|-------------|
 |AWS_ACCESS_KEY_ID | String | The AWS Access Key Id for performing management functions on S3 and Cloudfront. |
@@ -32,8 +31,13 @@ To setup AWS to do Delegation follow the [instructions here](https://auth0.com/d
 
 Two roles will be created `SSO_Dashboard_Admin` and `SSO_Dashboard_User`. Each of these users will have an IAM policy associated with it. 
 
-* SSO_Dashboard_Admin => [SSO_Dashboard_Admin_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam_policies/SSO_Dashbaord_Admin_Policy.json)
-* SSO_Dashboard_Admin => [SSO_Dashboard_User_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam_policies/SSO_Dashbaord_User_Policy.json)
+* SSO_Dashboard_Admin => [SSO_Dashboard_Admin_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_Admin_Policy.json)
+* SSO_Dashboard_User => [SSO_Dashboard_User_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_User_Policy.json)
+
+You will also need to edit the trust relation for each role.
+
+* SSO_Dashboard_Admin => [SSO_Dashboard_Admin_Trust](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_Admin_Trust.json)
+* SSO_Dashboard_User => [SSO_Dashboard_User_Trust](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_User_Trust.json)
 
 After you have configured the IAM roles and policies you will need to set the following variables in the `.env` file.
 
