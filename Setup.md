@@ -1,9 +1,9 @@
 ## Prerequisites
 In order to deploy the dashboard you will need the following a local machine setup with git and node.js 0.12 or greater along with the following.
 
-* An Auth0 Account
-* A WebTask Account
-* An Amazon Web Services account (S3 and Cloudflare will be used)**
+* An [Auth0](https://auth0.com) Account
+* A [WebTask](https://webtask.io) Account
+* An Amazon Web Services account (S3 and Cloudflare will be used)
 
 ## Forking and Cloning the Project
 It is recommended that you create a fork of this project this way you can keep any changes you make to your version in source control and you will be able to easily merge future changes we make with your own.
@@ -73,3 +73,6 @@ The final configuration is to set the NODE_ENV value. This should generally be s
 | Name | Type | Description |
 | -----|------|-------------|
 | NODE_ENV | String | The standard node environment config. |
+
+### Rules
+For both local development and production, you need to have two rules set in your Auth0 account. See the [[Rules]] documentation for details.
