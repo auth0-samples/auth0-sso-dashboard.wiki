@@ -10,7 +10,7 @@ Below are the required settings.
 | SSO_DASHBOARD_AUTH0_API_KEY | This is the token for the Auth0 v2 API. You can generate that token on the [Auth0 docs site](https://auth0.com/docs/apiv2). The following scopes are required for this token: `read:users`, `update:users`, `read:users_app_metadata`, `create:users_app_metadata`, `update:users_app_mdatadata`, and `read:clients`. |
 
 ## Adding Rules
-There are two rules that are required to run this app: `AddWebTaskTokens` and `SetAwsDelegationSub`. Once you have [[setup your environment|Setup]] you can build and deploy these rules.
+There are two rules that are required to run this app: [AddWebTaskTokens](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/rules/AddWebTaskTokens.js) and [SetAwsDelegationSub](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/rules/SetAwsDelegationSub.js). Once you have [[setup your environment|Setup]] you can build and deploy these rules.
 
 To build the rules run:
 
