@@ -31,13 +31,13 @@ To setup AWS to do Delegation follow the [instructions here](https://auth0.com/d
 
 Two roles will be created `SSO_Dashboard_Admin` and `SSO_Dashboard_User`. Each of these users will have an IAM policy associated with it. 
 
-* SSO_Dashboard_Admin => [SSO_Dashboard_Admin_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_Admin_Policy.json)
-* SSO_Dashboard_User => [SSO_Dashboard_User_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_User_Policy.json)
+* SSO_Dashboard_Admin => [SSO_Dashboard_Admin_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashboard_Admin_Policy.json)
+* SSO_Dashboard_User => [SSO_Dashboard_User_Policy](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashboard_User_Policy.json)
 
 You will also need to edit the trust relation for each role.
 
-* SSO_Dashboard_Admin => [SSO_Dashboard_Admin_Trust](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_Admin_Trust.json)
-* SSO_Dashboard_User => [SSO_Dashboard_User_Trust](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashbaord_User_Trust.json)
+* SSO_Dashboard_Admin => [SSO_Dashboard_Admin_Trust](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashboard_Admin_Trust.json)
+* SSO_Dashboard_User => [SSO_Dashboard_User_Trust](https://github.com/auth0/auth0-sso-dashboard-sample/blob/master/iam/SSO_Dashboard_User_Trust.json)
 
 After you have configured the IAM roles and policies you will need to set the following variables in the `.env` file.
 
