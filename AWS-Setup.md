@@ -1,0 +1,1 @@
+In this article you will find details on how to setup your AWS environment for the SSO Dashbaord app.
