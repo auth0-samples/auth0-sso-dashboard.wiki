@@ -17,10 +17,12 @@ In order for our deployment scripts to setup and manage our S3 resources we will
 1. Click "Create New Users"
 1. Enter a username such as `sso_dashboard_service`
 1. Click to see the user's credentials and record them in your `.env` file as the following keys.
-| Name | Type | Description |
-|------|------|-------------|
-|AWS_ACCESS_KEY_ID | String | The AWS Access Key Id for performing management functions on S3 and Cloudfront. |
-AWS_SECRET_ACCESS_KEY | String | The secret access key for the management account. |
+
+  | Name | Type | Description |
+  |------|------|-------------|
+  |AWS_ACCESS_KEY_ID | String | The AWS Access Key Id for performing management functions on S3 and Cloudfront. |
+  | AWS_SECRET_ACCESS_KEY | String | The secret access key for the management account. |
+
 1. Next go to the user's details
 1. Attach two policies to this user: `AmazonS3FullAccess` and `CloudFrontFullAccess`
 
