@@ -9,8 +9,6 @@ The SSO dashboard is primarily a single-page-application that is designed to run
 
 * [[Setup]]
 * [[AWS Setup]]
-* [[Deploy]]
 * [[Rules]]
-* [[Webtasks]]
 * [[Development]]
 * [[UI Customization]]
