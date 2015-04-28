@@ -1,9 +1,13 @@
+This document contains instructions on deploying the SSO dashboard. The easiest way to get started is to use the Heroku button below and simply provide the various configuration values. If you would like to host this application yourself it is a standard node.js app and will work on any standard server.
+
+[![Deploy](https://www.herokucdn.com/deploy/button.png)](https://dashboard.heroku.com/new?template=https%3A%2F%2Fgithub.com%2Fauth0%2Fauth0-sso-dashboard)
+
 ## Prerequisites
 In order to deploy the dashboard you will need the following a local machine setup with git and node.js 0.12 or greater along with the following.
 
 * An [Auth0](https://auth0.com) Account
-* A [WebTask](https://webtask.io) Account
-* An Amazon Web Services account (S3 and Cloudflare will be used)
+* An Amazon Web Services account (S3 will be used)
+* A node.js compatible hosting service (Heroku, AWS, Azure, etc.)
 
 ## Forking and Cloning the Project
 It is recommended that you create a fork of this project this way you can keep any changes you make to your version in source control and you will be able to easily merge future changes we make with your own.
@@ -26,7 +30,7 @@ The format of each configuration is as follows.
 NAME_OF_CONFIG=Configuration Value
 ```
 
-> NOTE: You should not include quotes around configuration values or line breaks. The entire line is the value and will be used in it's entirety.
+> NOTE: You should not include quotes around configuration values or line breaks. The text after the equals sign is the value and will be used in it's entirety.
 
 ### UI Configuration
 The first block of configuration is for the user interface. There are two values here.
@@ -43,29 +47,18 @@ Next, you will setup your Auth0 configuration. Before you actually set the confi
 | -----|------|-------------|
 | AUTH0_DOMAIN | URL | This is your tenant url for Auth0 in the format tenant.auth0.com |
 | AUTH0_CLIENT_ID | String | Your applications's client id. |
+| AUTH0_CLIENT_SECRET | String | Your application's client secret. |
 | AUTH0_CONNECTION | String | The name of the identity provider you will use to sign in to this application. |
-| SITE_ADMIN_GROUP | String | This is the name of the security group from your organization that users who will be administrators of the SSO Dashboard are a part of. You could use an existing security group like `IT Managers` or create a new one like `SSO Dashboard Admins`. This group comes from your identity provider. |
+| AUTH0_API_TOKEN | String | A token for the Auth0 API v2. You can generate this token at https://auth0.com/docs/apiv2. The following scopes are required: `read:users`, `read:users_app_metadata`, `update:users_app_metadata`, `create:users_app_metadata`, `delete:users_app_metadata`, and `read:clients`.
 
 ### Amazon Web Services Configuration
-Next, you will need to create several resources in AWS and provide set their configuration values for our app. See [[this article|AWS Setup]] for detailed instructions on [[setting up AWS resources|AWS Setup]].
+Next, you will need to create an S3 bucket in AWS and set the configuration values for our app. See [[this article|AWS Setup]] for detailed instructions on [[setting up AWS resources|AWS Setup]].
 
 | Name | Type | Description |
 |------|------|-------------|
-|AWS_ACCESS_KEY_ID | String | The AWS Access Key Id for performing management functions on S3 and Cloudfront. |
+| AWS_ACCESS_KEY_ID | String | The AWS Access Key Id for performing management functions on S3 and Cloudfront. |
 AWS_SECRET_ACCESS_KEY | String | The secret access key for the management account. |
 AWS_S3_BUCKET | String | The name of the S3 bucket where you will host your app. |
-AWS_REGION | String | The region where your S3 bucket will be located. |
-AWS_IAM_PRINCIPAL | String | The IAM principle for the SSO identity. |
-AWS_IAM_USER | String | The IAM user that will be granted user privileges. |
-AWS_IAM_ADMIN | String | The IAM user that will be granted admin privileges. |
-AWS_CLOUDFRONT_DISTRIBUTION_ID | String | The Cloudfront distribution Id. |
-
-### WebTask Configuration
-There is only a single configuration used for Webtask. For details on setup and configuration of your webtasks see [[this article|Webtasks]].
-
-| Name | Type | Description |
-|------|------|-------------|
-| WEBTASK_CONTAINER | String | The webtask container name for your webtask.io account. |
 
 ### Environment Configuration
 The final configuration is to set the NODE_ENV value. This should generally be set to production unless you are debugging the scripts within the app.
